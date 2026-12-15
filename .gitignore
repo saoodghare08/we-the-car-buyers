@@ -32,6 +32,12 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
+
+# local persistent uploads, WordPress dump & cPanel bundle output
+/uploads/
+/deploy-cpanel/
+wethjbdj*.sql
 
 # vercel
 .vercel

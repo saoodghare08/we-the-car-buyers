@@ -1,26 +1,43 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --brand-carbon: #111317;
+  --brand-carbon-hover: #22262e;
+  --brand-crimson: #9c2f2a;
+  --brand-crimson-hover: #7f231f;
+  --brand-crimson-bright: #e04840;
+  --brand-crimson-soft: #fdf5f4;
+  --surface-white: #ffffff;
+  --surface-alabaster: #f8f7f5;
+  --surface-platinum: #f2f1ee;
+  --border-subtle: #e6e5e1;
+  --border-field: #dcdfe4;
+  --text-main: #111317;
+  --text-body: #4b5563;
+  --text-muted: #64748b;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--surface-white);
+  color: var(--text-main);
+  font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom select reset for clean engineered dropdown boxes */
+select.valuation-select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: none;
 }

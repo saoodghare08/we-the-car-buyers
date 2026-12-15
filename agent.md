@@ -39,11 +39,12 @@ Do **NOT** implement the following clichés:
 Design Engineering bridges visual prestige with software precision. Every component must be built with structural rigor, intentional typography, tactile feedback, and automotive domain authenticity.
 
 ### A. Aesthetic Direction: Precision Automotive & High-Trust Commerce
-* **Vibe:** Precision-machined, authoritative, transparent, and swift. Think high-end automotive instrument clusters, bespoke European/GCC car configurators, and financial-grade transparency.
-* **Palette:**
-  * **Grounding Neutrals:** Deep obsidian/slate (`#0A0D12`, `#121721`, `#1E2638`) or crisp architectural off-white (`#F8FAFC`, `#FFFFFF`) with crisp structural borders (`border-slate-200` / `border-slate-800`).
-  * **Accent Color:** A high-visibility, confidence-inspiring racing accent (e.g. sharp amber/gold `#E5A93C` or energetic automotive red/coral or electric cobalt) used sparingly for primary conversion actions.
-  * **Status Tones:** Precise emerald (`#10B981`) for "Available" / "Instant Cash Paid", rich ruby for alerts, slate-blue for specs.
+* **Vibe:** Precision-machined, authoritative, transparent, and swift. Anchored by the official **WE THE CAR BUYERS** shield crest logo (sports car silhouette + handshake emblem).
+* **Official Brand Palette:**
+  * **Primary Brand Crimson:** `#9C2F2A` (exact crimson extracted from the official crest logo; hover `#822420`; lifted dark-surface highlight `#E04840`).
+  * **Primary Brand Carbon:** `#111317` (authoritative automotive carbon black matching the crest ink; hover `#22262E`).
+  * **Architectural Surfaces:** Pure White (`#FFFFFF`), Alabaster Stone (`#F8F7F5`), and Platinum Stone (`#F2F1EE`) with crisp structural borders (`#E5E4DF` / `#DCDFE4`).
+  * **Status Tones:** Precise emerald (`#10B981`) for "Available" / "Instant Cash Paid", brand crimson for active indicators and conversion actions.
 
 ### B. Typography & Numerical Precision
 * **Headings:** Bold, muscular sans-serif with tight tracking (`tracking-tight` or `tracking-tighter`) conveying engineering confidence.
@@ -66,9 +67,10 @@ Design Engineering bridges visual prestige with software precision. Every compon
 
 ## 4. Technical Architecture Rules
 
-1. **Next.js App Router (`src/app`):**
+1. **Language & Framework: Pure Modern JavaScript (ES2024+ / JSX)**
+   * Built on **Next.js App Router** with pure JavaScript (`.js` / `.jsx`), without TypeScript overhead or type friction.
    * Server Components by default for blistering speed and peak SEO.
-   * Client Components (`"use client"`) only where interactive state is required (e.g. Valuation Form, Search & Filter controls, Admin interactive tables).
+   * Client Components (`"use client"`) only where interactive state is required (e.g. Multi-step Valuation Form, Dynamic Filters, Admin dashboard interactions).
 2. **Tailwind CSS Utility Discipline:**
    * Compose clean component tokens.
    * Do not write sprawling 50-class unreadable inline chains without structure.
