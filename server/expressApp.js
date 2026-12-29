@@ -7,6 +7,7 @@ import { getDashboardOverview } from "../src/lib/repositories/leadsRepo.js";
 import { getPublicCars } from "../src/lib/repositories/carsRepo.js";
 import { getPublishedBlogs } from "../src/lib/repositories/blogsRepo.js";
 import { getApprovedReviews } from "../src/lib/repositories/reviewsRepo.js";
+import { triggerDamagedNonRunnerCleanupOnce } from "../src/lib/migrations/removeDamagedNonRunnerContent.js";
 import { requireAdminAuth } from "./middleware/auth.js";
 import authRoutes from "./routes/authRoutes.js";
 import { publicCarsRouter, adminCarsRouter } from "./routes/carsRoutes.js";
@@ -29,6 +30,9 @@ import uploadRoutes, {
 export function configureExpressApp(app = express()) {
   app.disable("x-powered-by");
   app.set("trust proxy", 1);
+
+  // Automatically remove legacy damaged/non-runner FAQs & blog claims from live MySQL once on boot
+  triggerDamagedNonRunnerCleanupOnce();
 
   // Serve persistent uploaded car/blog images directly from UPLOAD_DIR
   const uploadRoot = ensureUploadDirectories();

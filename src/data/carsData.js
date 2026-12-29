@@ -726,7 +726,7 @@ export const HOME_FAQS = [
   {
     question: "What types of cars do We The Car Buyers purchase?",
     answer:
-      "While we buy cars across many makes and conditions, we specialize in 2020 and newer GCC-spec SUVs, luxury European vehicles, Japanese 4x4s, electric cars, and popular modern Chinese brands including Jetour, Geely, BYD, MG, Changan, and Haval.",
+      "While we buy well-kept cars across many makes and body styles, we specialize in 2020 and newer GCC-spec SUVs, luxury European vehicles, Japanese 4x4s, electric cars, and popular modern Chinese brands including Jetour, Geely, BYD, MG, Changan, and Haval.",
   },
   {
     question: "How quickly do I get paid once I accept your offer?",

@@ -18,16 +18,9 @@ INSERT INTO `wtcb_faqs` (
   `question` = VALUES(`question`),
   `answer` = VALUES(`answer`);
 
-INSERT INTO `wtcb_faqs` (
-  `legacy_key`, `category`, `question`, `answer`,
-  `show_on_home`, `show_on_sell_page`, `is_active`, `sort_order`
-) VALUES (
-  'wp-faq-non-runner', 'Vehicle Eligibility', 'My car is a non-runner or damaged. Will you still buy it?', 'Yes, we purchase non-running, accident-affected, or mechanically faulty vehicles following a physical inspection. For non-functional cars that cannot be driven to our Al Quoz Car Buying Centre, simply contact us to schedule a home/recovery inspection appointment.',
-  0, 1, 1, 41
-) ON DUPLICATE KEY UPDATE
-  `category` = VALUES(`category`),
-  `question` = VALUES(`question`),
-  `answer` = VALUES(`answer`);
+DELETE FROM `wtcb_faqs`
+WHERE `legacy_key` = 'wp-faq-non-runner'
+   OR `question` LIKE '%non-runner%';
 
 INSERT INTO `wtcb_faqs` (
   `legacy_key`, `category`, `question`, `answer`,

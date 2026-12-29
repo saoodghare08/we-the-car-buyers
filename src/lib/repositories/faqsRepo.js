@@ -80,13 +80,37 @@ export function buildSeedFaqsList() {
   return combined;
 }
 
+function isDisallowedNonRunnerFaq(row) {
+  const q = String(row?.question || "").toLowerCase();
+  return (
+    row?.legacy_key === "wp-faq-non-runner" ||
+    q.includes("non-runner") ||
+    q.includes("non-running") ||
+    (q.includes("damaged") && q.includes("buy"))
+  );
+}
+
+function sanitizeFaqAnswerText(question, answer) {
+  const qLower = String(question || "").trim().toLowerCase();
+  const ans = String(answer || "");
+  if (
+    qLower === "do you buy all types of cars?" &&
+    /damaged|non-?runn/i.test(ans)
+  ) {
+    return "We specialize in 2018–2026 GCC-spec vehicles in good working condition, while also evaluating imported specification cars, bank-financed vehicles, and corporate fleet cars upon inspection.";
+  }
+  return ans
+    .replace(/,?\s*(?:and\s+)?damaged\s+or\s+non-?running\s+vehicles?/gi, "")
+    .replace(/,?\s*damaged,?\s*or\s+a?\s*non-?runners?/gi, "");
+}
+
 function mapFaqRow(row) {
-  if (!row) return null;
+  if (!row || isDisallowedNonRunnerFaq(row)) return null;
   return {
     id: Number(row.id),
     category: row.category || "Process & Valuation",
     question: row.question,
-    answer: row.answer,
+    answer: sanitizeFaqAnswerText(row.question, row.answer),
     showOnHome: Boolean(row.show_on_home),
     showOnSellPage: Boolean(row.show_on_sell_page),
     isActive: Boolean(row.is_active),
@@ -112,7 +136,7 @@ export async function getPublicFaqs() {
              WHERE \`is_active\` = 1
              ORDER BY \`sort_order\` ASC, \`id\` ASC`
           );
-          return rows.map(mapFaqRow);
+          return rows.map(mapFaqRow).filter(Boolean);
         },
         () =>
           buildSeedFaqsList().map((item, idx) => ({
@@ -146,7 +170,7 @@ export async function listAdminFaqs() {
     `SELECT * FROM ${tableName("faqs")}
      ORDER BY \`sort_order\` ASC, \`id\` ASC`
   );
-  return rows.map(mapFaqRow);
+  return rows.map(mapFaqRow).filter(Boolean);
 }
 
 export async function createFaq(payload = {}) {

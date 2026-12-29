@@ -66,7 +66,8 @@ export default function FaqSection({
               <div className="mt-5 pt-4 border-t border-[#ECEBE7] space-y-3">
                 <p className="text-[12px] text-[#64748B]">
                   Missing a spare key or have expired Mulkiya registration? Let
-                  our team know—we handle renewal and recovery on-site.
+                  our team know—we handle RTA renewal and transfer guidance
+                  on-site.
                 </p>
                 <Link
                   href="/frequently-asked-questions"

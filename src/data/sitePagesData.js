@@ -123,7 +123,7 @@ export const SELL_YOUR_CAR_DATA = {
     {
       question: "Do you buy all types of cars?",
       answer:
-        "We specialize in 2018–2026 GCC-spec vehicles in good working condition, while also evaluating imported cars, financed vehicles, corporate fleet cars, and damaged or non-running vehicles upon inspection.",
+        "We specialize in 2018–2026 GCC-spec vehicles in good working condition, while also evaluating imported specification cars, bank-financed vehicles, and corporate fleet cars upon inspection.",
     },
     {
       question: "What happens during the 20-minute inspection?",
@@ -155,7 +155,7 @@ export const WHY_CHOOSE_PAGE_DATA = {
     "Your Car, Our Priority — Seamless Solutions from Free 20-Minute Inspection to Instant Cash Sale.",
   missionParagraphs: [
     "WeTheCarBuyers.com aims to transform the car-selling journey in Dubai and across the UAE. Our primary goal is to provide a seamless, transparent, and dependable service. Recognizing the significance of simplicity and integrity in the selling process, we are committed to delivering precisely that experience to every vehicle owner.",
-    "We provide competitive market rates to our customers and always strive to present a fair offer on your vehicle—even if it is under bank finance, damaged, or a non-runner. During your complimentary valuation, our specialist promptly informs you of our assessment with zero waiting around or hidden admin deductions.",
+    "We provide competitive market rates to our customers and always strive to present a fair offer on your vehicle—including cars under active UAE bank finance or corporate registration. During your complimentary valuation, our specialist promptly informs you of our assessment with zero waiting around or hidden admin deductions.",
   ],
   sevenPromises: [
     {
@@ -190,9 +190,9 @@ export const WHY_CHOOSE_PAGE_DATA = {
     },
     {
       code: "06",
-      title: "All Conditions Accepted — Including Financed & Non-Runners",
+      title: "Financed, Imported & Corporate Fleet Cars Accepted",
       detail:
-        "Immediate purchase capability for immaculate GCC SUVs as well as bank-financed, accident-damaged, or non-running cars.",
+        "Immediate purchase capability for GCC-spec SUVs and luxury sedans, imported specs, corporate fleet vehicles, and cars under active UAE bank finance.",
     },
     {
       code: "07",
@@ -343,12 +343,6 @@ export const ALL_FAQS_DATA = [
       "Yes, we also buy imported cars (American, European, Japanese, Canadian, or Korean specs) after assessing chassis integrity, RTA passing eligibility, and UAE market demand during inspection.",
   },
   {
-    category: "Vehicle Eligibility",
-    question: "My car is a non-runner or damaged. Will you still buy it?",
-    answer:
-      "We strive to purchase cars in all conditions—even damaged or non-running vehicles—following a physical inspection. For non-functional cars that cannot be driven to Al Quoz, schedule a special mobile appointment so our inspection team can visit your location.",
-  },
-  {
     category: "Bank Finance & Ownership",
     question: "Do you buy cars that are still under UAE bank finance?",
     answer:
@@ -479,8 +473,8 @@ export const TERMS_SECTIONS = [
     bullets: [
       "Your car is GCC specification (not an unverified grey import).",
       "Your car has never been involved in an insurance total-loss write-off or used for private hire, taxi/limousine, rental fleet, driving tuition, or emergency/police duty.",
-      "Your car has no major interior, structural chassis, or mechanical damage.",
-      "Your car starts, drives safely, and is not a non-runner.",
+      "Your car is in sound interior, structural chassis, and mechanical working order.",
+      "Your car starts reliably and drives safely under its own power.",
       "Your car includes at least 2 original sets of remote keys.",
       "Your car has not undergone aftermarket engine, suspension, or structural modifications.",
     ],
@@ -498,7 +492,7 @@ export const TERMS_SECTIONS = [
     number: "4",
     title: "Al Quoz & Home Inspection",
     paragraphs: [
-      "Our specialists are trained to efficiently assess your car's condition during an Al Quoz facility appointment or scheduled mobile home inspection, evaluating specification, service history, bodywork, diagnostics, and current UAE market demand. While we strive to make an offer on every vehicle, we are under no obligation to issue an offer if a vehicle is a non-runner or exhibits severe undisclosed structural damage.",
+      "Our specialists are trained to efficiently assess your car's condition during an Al Quoz facility appointment or scheduled mobile home inspection, evaluating specification, service history, bodywork, diagnostics, and current UAE market demand. While we strive to make an offer on every qualifying vehicle, we are under no obligation to issue an offer if a vehicle is not in roadworthy working order or exhibits severe undisclosed structural defects.",
     ],
   },
   {
@@ -519,7 +513,7 @@ export const TERMS_SECTIONS = [
     number: "7",
     title: "Purchase Contract",
     paragraphs: [
-      "Once you accept our expert valuation and sign the written purchase contract incorporating these Terms & Conditions, the sale becomes legally binding under UAE law and cannot be unilaterally cancelled by the seller. We reserve the right to rescind or adjust an agreement within 5 days strictly in cases of undisclosed odometer tampering, hidden structural/flood damage, active legal encumbrances, or material misrepresentation.",
+      "Once you accept our expert valuation and sign the written purchase contract incorporating these Terms & Conditions, the sale becomes legally binding under UAE law and cannot be unilaterally cancelled by the seller. We reserve the right to rescind or adjust an agreement within 5 days strictly in cases of undisclosed odometer tampering, hidden structural or flood history, active legal encumbrances, or material misrepresentation.",
     ],
   },
   {

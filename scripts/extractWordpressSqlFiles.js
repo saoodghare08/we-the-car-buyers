@@ -1198,16 +1198,6 @@ async function main() {
       sortOrder: 40,
     },
     {
-      legacyKey: "wp-faq-non-runner",
-      category: "Vehicle Eligibility",
-      question: "My car is a non-runner or damaged. Will you still buy it?",
-      answer:
-        "Yes, we purchase non-running, accident-affected, or mechanically faulty vehicles following a physical inspection. For non-functional cars that cannot be driven to our Al Quoz Car Buying Centre, simply contact us to schedule a home/recovery inspection appointment.",
-      showOnHome: 0,
-      showOnSell: 1,
-      sortOrder: 41,
-    },
-    {
       legacyKey: "wp-faq-import-cars",
       category: "Vehicle Eligibility",
       question: "Do you buy non-GCC or imported specification cars?",

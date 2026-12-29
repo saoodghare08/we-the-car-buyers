@@ -389,6 +389,12 @@ async function runSeed() {
     );
 
     // 5. Seed / Update Frequently Asked Questions (`wtcb_faqs`)
+    await connection.execute(
+      `DELETE FROM \`${prefix}faqs\`
+       WHERE \`legacy_key\` = 'wp-faq-non-runner'
+          OR LOWER(\`question\`) LIKE '%non-runner%'
+          OR LOWER(\`question\`) LIKE '%non-running%'`
+    );
     const preparedFaqs = buildSeedFaqsList();
     for (const faq of preparedFaqs) {
       await connection.execute(

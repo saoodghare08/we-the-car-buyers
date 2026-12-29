@@ -7,26 +7,39 @@ import {
   safeJsonParse,
 } from "../slugify.js";
 import { BLOG_POSTS } from "../../data/sitePagesData.js";
+import {
+  REMOVED_BLOG_SLUGS,
+  sanitizeBlogRecord,
+} from "../contentSanitizer.js";
 
 const VALID_STATUSES = ["draft", "published"];
 
 function mapBlogRowToModel(row) {
   if (!row) return null;
-  const sections = safeJsonParse(row.sections_json, []);
+  if (REMOVED_BLOG_SLUGS.includes(row.slug)) return null;
+  const rawSections = safeJsonParse(row.sections_json, []);
+  const sanitized = sanitizeBlogRecord({
+    title: row.title,
+    excerpt: row.excerpt || "",
+    sections: Array.isArray(rawSections) ? rawSections : [],
+    metaTitle: row.meta_title || `${row.title} | We The Car Buyers`,
+    metaDescription: row.meta_description || row.excerpt || "",
+  });
   return {
     id: Number(row.id),
     slug: row.slug,
-    title: row.title,
+    title: sanitized.title,
     date:
       row.display_date ||
       (row.published_at ? formatDisplayDate(row.published_at) : ""),
-    readTime: row.read_time || estimateReadTime(sections, row.excerpt),
+    readTime:
+      row.read_time || estimateReadTime(sanitized.sections, sanitized.excerpt),
     category: row.category || "UAE Market Insights",
     image: row.cover_image || "/images/hero-banner.jpg",
-    excerpt: row.excerpt || "",
-    sections: Array.isArray(sections) ? sections : [],
-    metaTitle: row.meta_title || `${row.title} | We The Car Buyers`,
-    metaDescription: row.meta_description || row.excerpt || "",
+    excerpt: sanitized.excerpt,
+    sections: sanitized.sections,
+    metaTitle: sanitized.metaTitle,
+    metaDescription: sanitized.metaDescription,
     status: row.status || "published",
     publishedAt: row.published_at || null,
     createdAt: row.created_at || null,
@@ -126,7 +139,7 @@ export async function getPublishedBlogs() {
            WHERE \`status\` = 'published'
            ORDER BY COALESCE(\`published_at\`, \`created_at\`) DESC, \`id\` DESC`
         );
-        return rows.map(mapBlogRowToModel);
+        return rows.map(mapBlogRowToModel).filter(Boolean);
       },
       () => BLOG_POSTS.map(mapFallbackBlog)
     )
@@ -187,7 +200,7 @@ export async function listAdminBlogs({ search = "", status = "all" } = {}) {
     params
   );
 
-  return rows.map(mapBlogRowToModel);
+  return rows.map(mapBlogRowToModel).filter(Boolean);
 }
 
 export async function getAdminBlogById(id) {

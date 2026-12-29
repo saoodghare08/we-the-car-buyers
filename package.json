@@ -10,6 +10,7 @@
     "lint": "eslint",
     "db:seed": "node scripts/seedDatabase.js",
     "db:seed:dry": "node scripts/seedDatabase.js --dry-run",
+    "db:cleanup": "node scripts/cleanupDamagedNonRunner.js",
     "build:cpanel": "node scripts/prepareCpanelBundle.js"
   },
   "dependencies": {

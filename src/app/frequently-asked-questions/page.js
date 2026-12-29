@@ -13,7 +13,7 @@ import { getBusinessContactSettings } from "@/lib/repositories/settingsRepo";
 export const metadata = {
   title: "Frequently Asked Questions | We The Car Buyers Dubai",
   description:
-    "Answers to common questions about selling your car in Dubai: 20-minute inspections, imported & non-running cars, bank loan settlement, RTA transfer, and cash payout.",
+    "Answers to common questions about selling your car in Dubai: 20-minute inspections, GCC & imported cars, bank loan settlement, RTA transfer, and cash payout.",
 };
 
 async function LiveFaqPageBody() {
